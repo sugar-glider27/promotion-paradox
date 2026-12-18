@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <title>Project 2 Report</title>
+        <title>The Promotion Paradox</title>
         <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
         <style>
             :root {
@@ -64,7 +64,7 @@
 
             h2 {
                 font-size: 180%;
-                color: var(--color-neutral-30);
+                color: #19354e;
             }
 
             h3 {
@@ -100,6 +100,13 @@
                 color: var(--color-neutral-20);
                 border-radius: 1rem;
                 padding: 0.1rem 2rem;
+            }
+
+            main h3 {
+                font-size: 1.6em;
+                color: #19354e;
+                font-weight: 600;
+                margin-block: 1.5em 0.75em;
             }
 
             /* Figures */
@@ -145,28 +152,155 @@
                 width: 100%;
                 height: auto;
             }
+
+            .project-header {
+                padding-block: 2.5em 3em;
+                text-align: center;
+            }
+
+            .project-label {
+                margin: 0 0 1.2em;
+                font-size: 0.8em;
+                font-weight: 600;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--color-neutral-40);
+            }
+
+            .project-header h1 {
+                font-size: clamp(2.5rem, 5vw, 4.5rem);
+                font-weight: 800;
+                letter-spacing: -0.035em;
+                color: #19354e;
+
+                margin: 0 0 0.2em;
+                padding: 0;
+                border: none;
+            }
+
+            .project-subtitle {
+                font-size: clamp(1.1rem, 2vw, 1.6rem);
+                color: var(--color-neutral-40);
+                margin: 0 0 1.5em;
+            }
+
+            .authors {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                column-gap: 1.8em;
+                row-gap: 0.5em;
+
+                font-size: 1.1em;
+                font-weight: 500;
+                color: var(--color-neutral-20);
+            }
+
+            .project-intro {
+                margin-block: 1.5em;
+            }
+
+            .project-intro h2 {
+                font-size: 2em;
+                color: #19354e;
+                border: none;
+                padding: 0;
+                margin: 0 0 0.8em;
+            }
+
+            .project-intro p {
+                font-size: 1.05em;
+                line-height: 1.75;
+                margin-block: 0.8em;
+            }
+
+            .proposition {
+                border-block: 1px solid #b5c5d3;
+                padding-block: 1.5em;
+                margin-block: 2em;
+                text-align: center;
+            }
+
+            .proposition h2 {
+                font-size: 0.85em;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                color: var(--color-neutral-40);
+
+                border: none;
+                padding: 0;
+                margin: 0 0 1em;
+            }
+
+            .proposition p {
+                font-size: 1.3em;
+                font-weight: 400;
+                line-height: 1.6;
+                color: #19354e;
+
+                max-width: 65ch;
+                margin: 0 auto;
+                text-wrap: balance;
+            }
         </style>
     </head>
 
     <body>
-        <header>
-            <h1>
-                <small>Project 2</small>
-                Persuasive or Deceptive Visualization?
-            </h1>
+        <header class="project-header">
+            <p class="project-label">
+                DSC 106 · Project 2 · Fall 2026
+            </p>
 
-            <p><strong>Megan Yu</strong> — <em>mey010@ucsd.edu</em></p>
-            <p><strong>Catherine He</strong> — <em>cah024@ucsd.edu</em></p>
-            <p><strong>Marta Krylova</strong> — <em>mkrylova@ucsd.edu</em></p>
-            <p><strong>Nghi Nguyen</strong> — <em>ngn017@ucsd.edu</em></p>
+            <h1>The Promotion Paradox</h1>
+
+            <p class="project-subtitle">
+                How the Same Data Tells Opposite Stories
+            </p>
+
+            <div class="authors">
+                <span>Catherine He</span>
+                <span>Marta Krylova</span>
+                <span>Megan Yu</span>
+                <span>Nghi Nguyen</span>
+            </div>
+
         </header>
 
         <main>
+            <section class="project-intro">
+                <h2>Persuasive or Deceptive Visualization?</h2>
+                <p>
+                    Can the same dataset support two opposing conclusions?
+                    Data visualizations are often treated as objective
+                    representations of information, but the choices behind
+                    them can significantly influence how readers interpret
+                    the data.
+                </p>
+
+                <p>
+                    In this project, we explore this question using civilian
+                    misconduct allegation data involving New York City
+                    Police Department (NYPD) officers. We create two
+                    visualizations from the same dataset, one supporting
+                    the proposition and the other opposing it, to show
+                    how analytical and visual design choices can shape our
+                    understanding of data.
+                </p>
+            </section>
             <!-- [STATE PROPOSITION] -->
-            <h2>Proposition: Higher-ranking NYPD officers tended to have lower substantiation rates than lower-ranking officers in civilian allegations of misconduct.</h2>
+            <section class="proposition">
+                <h2>The Proposition</h2>
+
+                <p>
+                    Higher-ranking NYPD officers tended to have lower
+                    substantiation rates than lower-ranking officers
+                    in civilian allegations of misconduct.
+                </p>
+            </section>
 
             <section>
-                <h3>FOR the Proposition</h3>
+                <h3>Argument FOR the Proposition</h3>
 
                 <figure>
                     <div id="ladder-chart"></div>
@@ -202,12 +336,12 @@
             </section>
 
             <section>
-                <h3>AGAINST the Proposition</h3>
+                <h3>Argument AGAINST the Proposition</h3>
 
                 <figure>
                     <img src="vis/final_against_vis.png" alt="" />
                     <!-- BRIEF CAPTION HERE. -->
-                    <figcaption>Looking at substantiation rates for the officers accused of misconduct and promoted to higher ranks, rates increase at higher officer ranks.</figcaption>
+                    <figcaption>Looking at substantiation rates for the officers accused of misconduct and later observed at higher ranks, rates increase at higher officer ranks.</figcaption>
                 </figure>
 
                 <p>Design Decisions and Rationale:</p>
